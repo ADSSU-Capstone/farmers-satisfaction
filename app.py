@@ -1165,8 +1165,8 @@ with tab_obj4:
             sns.heatmap(cm, annot=True, fmt="d", cmap="OrRd",
                         xticklabels=labels_order, yticklabels=labels_order,
                         cbar=False, ax=ax, annot_kws={"fontsize": 9})
-            plt.xticks(rotation=30, ha="right", fontsize=8)
-            plt.yticks(fontsize=8)
+            plt.xticks(rotation=0, ha="center", fontsize=8)
+            plt.yticks(rotation=0, va="center", fontsize=8)
             plt.tight_layout()
             st.pyplot(fig)
             plt.close()
