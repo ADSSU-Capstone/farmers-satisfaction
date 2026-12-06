@@ -64,12 +64,24 @@ html, body, .stApp {
 [data-testid="stToolbar"] { background: transparent !important; }
 [data-testid="stDecoration"] { display: none !important; }
 
-.stApp p, .stApp li, .stApp label, .stApp span, .stApp div,
+.stApp p, .stApp li, .stApp label,
 [data-testid="stMarkdownContainer"] p,
 [data-testid="stWidgetLabel"] *,
 [data-testid="stCaptionContainer"] * {
     font-family: 'Manrope', system-ui, sans-serif !important;
     font-size: 1.05rem !important;
+}
+
+/* Preserve Streamlit's built-in icon font (e.g., expander arrows). */
+[data-testid="stIconMaterial"] {
+    font-family: 'Material Symbols Rounded' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    direction: ltr !important;
 }
 
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
@@ -1113,8 +1125,12 @@ with tab_obj3:
     for c in sorted(df_clean["_cluster"].unique()):
         sub = df_clean[df_clean["_cluster"] == c]
         share = len(sub) / len(df_clean) * 100
-        with st.expander(f"Cluster {c} — {len(sub)} farmers ({share:.1f}%)",
-                         expanded=(c == 0)):
+        # Use a bordered card instead of Streamlit's expander.
+        # This avoids the built-in Material icon/label overlap seen in the dashboard.
+        with st.container(border=True):
+            st.markdown(
+                f"**Cluster {c} — {len(sub)} farmers ({share:.1f}%)**"
+            )
             k1, k2, k3 = st.columns(3)
             with k1:
                 if "Barangay" in sub.columns:
